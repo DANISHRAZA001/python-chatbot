@@ -11,6 +11,7 @@ Requirements:
     pip install flask flask-cors
 """
 
+import os
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from Chatbot import ask
@@ -68,4 +69,6 @@ if __name__ == "__main__":
     print("  Running at: http://localhost:5000")
     print("  Open frontend/index.html in your browser")
     print("=" * 55)
-    app.run(debug=False, host="0.0.0.0", port=5000)
+    
+    port = int(os.environ.get("PORT", 5000))
+    app.run(debug=False, host="0.0.0.0", port=port)
